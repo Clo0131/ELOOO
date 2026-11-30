@@ -387,12 +387,12 @@ body{margin:0;font:14px/1.5 var(--font-text);background:radial-gradient(760px 56
 .invstats .s{display:block;color:var(--mut);font-size:12px;margin-top:3px}
 .psplit{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
 .psplit .phead{margin-bottom:14px}
-table{width:100%;border-collapse:collapse}th,td{padding:11px 16px;text-align:left;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent);white-space:nowrap;vertical-align:middle}
+table{width:100%;border-collapse:collapse}th,td{padding:11px 16px;text-align:center;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent);white-space:nowrap;vertical-align:middle}
 th{font-size:10.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:color-mix(in srgb,var(--ice) 70%,transparent)}thead th:first-child{border-radius:14px 0 0 14px}thead th:last-child{border-radius:0 14px 14px 0}th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--pri)}th.srt:focus-visible{outline:2px solid var(--pri);outline-offset:-2px}
 tbody tr:last-child td{border-bottom:0}
 td{font-size:13.5px}
-td.r,th.r{text-align:right}tbody tr:hover td{background:var(--hov)}tbody tr:focus-within td{background:var(--hov)}td.wrap{white-space:normal;min-width:160px}td.act{white-space:nowrap;min-width:100px}
-.tact{display:flex;gap:16px;align-items:center;white-space:nowrap}
+td.r,th.r{text-align:center}tbody tr:hover td{background:var(--hov)}tbody tr:focus-within td{background:var(--hov)}td.wrap{white-space:normal;min-width:160px}td.act{white-space:nowrap;min-width:100px}
+.tact{display:flex;gap:16px;align-items:center;justify-content:center;white-space:nowrap}
 .tact a,.tact button{background:none;border:0;padding:3px 0;font:inherit;font-size:13px;font-weight:600;color:var(--pri);cursor:pointer;text-decoration:none;white-space:nowrap}
 .tact a:hover,.tact button:hover{text-decoration:underline;text-underline-offset:2px}
 .tact .danger{color:var(--bad)}

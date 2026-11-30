@@ -942,9 +942,8 @@ ACT.svoid=id=>{const s=SALES.find(x=>x.id==id);modal('Void '+esc(s?s.invoice_no:
 V.low=async(version=renderVersion)=>{
   const ps=await api('/lowstock');if(version!==renderVersion)return;cacheP(ps);
   $('#view').innerHTML=head('Restock Radar','Products below minimum stock, or likely to run out before a new order arrives.',can('owner','purchasing')?`<button class="b" data-act="go" data-id="reorder">Plan purchase</button>`:'')+
-   `<div class="note"><b>How it works:</b> <i>Days of cover</i> = available ÷ average daily sales (last 90 days). <i>Reorder point</i> = sales during the delivery lead time + minimum quantity.</div>
-   <div class="panel">${dtable([{h:'Product',f:pname,s:p=>p.brand+p.model},{h:'Avail.',cls:'r',f:p=>`<b>${p.available}</b>`,s:p=>p.available},{h:'Min',cls:'r',f:p=>p.min_qty},
-    {h:'Sales/day',cls:'r',f:p=>p.per_day},{h:'Cover',f:coverCell,s:p=>p.days_cover==null?9999:p.days_cover},{h:'Reorder pt',cls:'r',f:p=>p.rop},{h:'Suggested qty',cls:'r',f:p=>`<b>${p.suggest_qty}</b>`,s:p=>p.suggest_qty},{h:'Lead time',f:p=>npl(p.lead_days,'day')},
+   `<div class="panel">${dtable([{h:'Product',f:pname,s:p=>p.brand+p.model},{h:'Available',cls:'r',f:p=>`<b>${p.available}</b>`,s:p=>p.available},
+    {h:'Suggested qty',cls:'r',f:p=>`<b>${p.suggest_qty}</b>`,s:p=>p.suggest_qty},
     {h:'Status',f:p=>p.status!=='OK'?pbadge(p):badge('ORDERED','Reorder soon')}],ps,{empty:'Nothing needs restocking.'})}</div>`;
 };
 

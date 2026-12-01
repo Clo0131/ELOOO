@@ -849,7 +849,7 @@ def h_reports(c, ctx, q, body):
         "turns": round(tot["cogs"] / inv_value, 2) if inv_value else 0,
         "days_inventory": round(inv_value / (tot["cogs"] / days)) if tot["cogs"] else None,
         "products": prods, "brands": sorted(brand.values(), key=lambda b: -b["stock_value"]),
-        "payments": [dict(r) for r in c.execute("SELECT payment, COUNT(*) n, SUM(total) revenue FROM sales WHERE shop_id=? AND status='PAID' AND ts>=? GROUP BY payment ORDER BY revenue DESC", (shop(), start))],
+        "payments": [dict(r) for r in c.execute("SELECT payment, COUNT(*) n, SUM(total) revenue FROM sales WHERE shop_id=? AND status='PAID' AND ts>=? AND LOWER(COALESCE(payment, '')) <> 'installment' GROUP BY payment ORDER BY revenue DESC", (shop(), start))],
         "cashiers": [dict(r) for r in c.execute(
             "SELECT \"user\", COUNT(*) FILTER (WHERE status='PAID') invoices, COALESCE(SUM(CASE WHEN status='PAID' THEN total END),0) revenue, "
             "COUNT(*) FILTER (WHERE status='VOID') voids, COALESCE(SUM(CASE WHEN status='PAID' THEN discount_total END),0) discounts "

@@ -854,7 +854,7 @@ function drawInv(){
   const cols=[{h:'Product',f:p=>pname(p).replace('</div>',` · shelf ${esc(p.location||'-')}</div>`),s:p=>p.brand+p.model},{h:'On hand',cls:'r',f:p=>p.qty,s:p=>p.qty},
    {h:'Available',cls:'r',f:p=>`<b>${p.available}</b>`,s:p=>p.available},{h:'Cover',f:coverCell,s:p=>p.days_cover==null?9999:p.days_cover}];
   if(cost)cols.push({h:'Cost',cls:'r',f:p=>peso(p.cost),s:p=>p.cost});
-  cols.push({h:'Price',cls:'r',f:priceCell,s:p=>p.eff_price},{h:'Status',f:p=>pbadge(p)+(p.reorder_soon?' <span class="sub">reorder soon</span>':''),s:p=>p.status},
+  cols.push({h:'Price',cls:'r',f:priceCell,s:p=>p.eff_price},{h:'Status',f:p=>pbadge(p),s:p=>p.status},
    {h:'',cls:'act',f:p=>`<div class="tact"><button data-act="detail" data-id="${p.id}">Details</button>${can('owner','purchasing')?`<button data-act="stockin" data-id="${p.id}">Stock in</button>`:''}</div>`});
   $('#invt').innerHTML=`<div class="sub" style="margin-bottom:8px">${rows.length} of ${npl(INVL.length,'model')} · click a column header to sort</div>`+dtable(cols,rows,{empty:INVL.length?'No matching products.':(can('owner')?'No products yet. Click "+ Add product" to add your first one.':'The shop owner has not added any stock yet.')});
 }

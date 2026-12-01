@@ -49,7 +49,7 @@ PH_OFFSET = timedelta(hours=8)
 PW_ITER = 150_000
 SESSION_HOURS = 12
 MAX_EMP_DISCOUNT = 0.10
-PAYMENTS = ["Cash", "GCash", "Maya", "Credit Card", "Bank Transfer", "Installment"]
+PAYMENTS = ["Cash", "GCash", "Maya", "Credit Card", "Bank Transfer"]
 OUT_REASONS = ["Damaged", "Demo / display unit", "Transfer to another branch", "Returned to supplier", "Lost / missing", "Other"]
 COST_KEYS = {"cost", "unit_cost", "value", "tied_capital", "margin_after", "cost_total", "profit", "spend"}
 
@@ -582,7 +582,7 @@ def h_sale_get(c, ctx, q, body, sid):
 
 
 def h_sales(c, ctx, q, body):
-    where, args = ["s.shop_id=?"], [shop()]
+    where, args = ["s.shop_id=?", "LOWER(COALESCE(s.payment, '')) <> 'installment'"], [shop()]
     if ctx["role"] == "employee":
         where.append("s.\"user\"=?"); args.append(ctx["username"])
     elif q.get("user", [""])[0]:
